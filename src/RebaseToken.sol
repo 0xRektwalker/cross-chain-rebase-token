@@ -141,7 +141,7 @@ contract RebaseToken is ERC20, Ownable, AccessControl {
         return super.transfer(_recipient, _amount);
     }
 
-    
+
 
     function getInterestRate() external view returns (uint256) {
         return s_interestRate;
