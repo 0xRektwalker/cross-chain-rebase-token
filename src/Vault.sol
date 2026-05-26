@@ -26,6 +26,11 @@ contract Vault {
 
     function redeem(uint256 _amount) external {
         i_rebaseToken.burn(msg.sender, _amount);
+
+        if(_amount == type(uint96).max) {
+            _amount = address(msg.sender).balance;
+        }
+
         (bool success, ) = payable(msg.sender).call{ value: _amount }("");
 
         if (!success) {

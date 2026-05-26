@@ -58,6 +58,7 @@ contract RebaseTokenTest is Test {
         vault.redeem(type(uint96).max);
 
         assertEq(rebaseToken.balanceOf(user), 0);
+        assertEq(address(user).balance, amount);
         vm.stopPrank();
     }
 }
