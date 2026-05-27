@@ -2,8 +2,8 @@
 pragma solidity 0.8.33;
 
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import { Ownable } from "@openzeppelin/contracts/access/Ownable.sol";
-import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 /**
  * @title Rebase Token
@@ -12,10 +12,7 @@ import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol"
  * @notice The interest rate in the smart contractcan only decrease
  */
 contract RebaseToken is ERC20, Ownable, AccessControl {
-    error RebaseToken__InterestRateCanOnlyDecrease(
-        uint256 oldRate,
-        uint256 newRate
-    );
+    error RebaseToken__InterestRateCanOnlyDecrease(uint256 oldRate, uint256 newRate);
 
     uint256 private s_interestRate = 5e16;
     uint256 public constant PRECISION_FACTOR = 1e18;
@@ -38,10 +35,7 @@ contract RebaseToken is ERC20, Ownable, AccessControl {
      */
     function setInterestRate(uint256 _newRate) external onlyOwner {
         if (_newRate > s_interestRate) {
-            revert RebaseToken__InterestRateCanOnlyDecrease(
-                s_interestRate,
-                _newRate
-            );
+            revert RebaseToken__InterestRateCanOnlyDecrease(s_interestRate, _newRate);
         }
 
         s_interestRate = _newRate;
@@ -63,9 +57,7 @@ contract RebaseToken is ERC20, Ownable, AccessControl {
      * @notice get the interest rate for a user
      * @param _user user we want to get interate rate for
      */
-    function getUserInterestRate(
-        address _user
-    ) external view returns (uint256) {
+    function getUserInterestRate(address _user) external view returns (uint256) {
         return s_userInterestRates[_user];
     }
 
@@ -74,12 +66,14 @@ contract RebaseToken is ERC20, Ownable, AccessControl {
      * @param _user user we want to get the balance for
      */
     function balanceOf(address _user) public view override returns (uint256) {
-         return (super.balanceOf(_user) * _calculateUserAccumulatedInterestSinceLastUpdate(_user)) / PRECISION_FACTOR;
+        return (super.balanceOf(_user) * _calculateUserAccumulatedInterestSinceLastUpdate(_user)) / PRECISION_FACTOR;
     }
 
-    function _calculateUserAccumulatedInterestSinceLastUpdate(
-        address _user
-    ) internal view returns (uint256 linearInterest) {
+    function _calculateUserAccumulatedInterestSinceLastUpdate(address _user)
+        internal
+        view
+        returns (uint256 linearInterest)
+    {
         uint256 timeDifference = block.timestamp - s_userLastUpdatedTimestamp[_user];
         linearInterest = (s_userInterestRates[_user] * timeDifference) + PRECISION_FACTOR;
     }
@@ -140,8 +134,6 @@ contract RebaseToken is ERC20, Ownable, AccessControl {
 
         return super.transfer(_recipient, _amount);
     }
-
-
 
     function getInterestRate() external view returns (uint256) {
         return s_interestRate;

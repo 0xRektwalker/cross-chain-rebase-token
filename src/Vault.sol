@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.33;
 
-import { RebaseToken } from "./RebaseToken.sol";
-import { IRebaseToken } from "./interfaces/IRebaseToken.sol";
+import {RebaseToken} from "./RebaseToken.sol";
+import {IRebaseToken} from "./interfaces/IRebaseToken.sol";
+import {console} from "forge-std/console.sol";
 
 contract Vault {
     error Vault__RedeemFailed();
@@ -25,13 +26,13 @@ contract Vault {
     }
 
     function redeem(uint256 _amount) external {
-        i_rebaseToken.burn(msg.sender, _amount);
-
-        if(_amount == type(uint96).max) {
-            _amount = address(msg.sender).balance;
+        if (_amount == type(uint256).max) {
+            _amount = i_rebaseToken.balanceOf(msg.sender);
         }
 
-        (bool success, ) = payable(msg.sender).call{ value: _amount }("");
+        i_rebaseToken.burn(msg.sender, _amount);
+
+        (bool success,) = payable(msg.sender).call{value: _amount}("");
 
         if (!success) {
             revert Vault__RedeemFailed();
@@ -44,7 +45,5 @@ contract Vault {
         return address(i_rebaseToken);
     }
 
-    receive() external payable {
-        
-    }
+    receive() external payable {}
 }
