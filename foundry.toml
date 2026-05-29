@@ -3,4 +3,6 @@ src = "src"
 out = "out"
 libs = ["lib"]
 
+rpc_endpoints = { sepolia-eth = "https://eth-sepolia.g.alchemy.com/v2/z5Mti8u5zw71yxdqjRKq9", arb-sepolia = "https://arb-sepolia.g.alchemy.com/v2/z5Mti8u5zw71yxdqjRKq9" }
+
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
